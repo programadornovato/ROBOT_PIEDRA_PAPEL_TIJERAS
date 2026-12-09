@@ -1896,7 +1896,22 @@ void setup() {
   // 1) Pantalla OLED (I2C en IO15/IO14)
   Wire.begin(PIN_OLED_SDA, PIN_OLED_SCL);
   Wire.setClock(400000);
-  oledOk = oled.begin(SSD1306_SWITCHCAPVCC, OLED_DIRECCION, true, false);
+  // oled.begin() siempre devuelve true aunque no haya pantalla: primero se
+  // pregunta en el bus I2C quien responde (0x3C o 0x3D).
+  uint8_t dirOled = 0;
+  char encontrados[64] = "";
+  size_t ke = 0;
+  for (uint8_t d = 1; d < 127; d++) {
+    Wire.beginTransmission(d);
+    if (Wire.endTransmission() == 0) {
+      ke += snprintf(encontrados + ke, sizeof(encontrados) - ke, "%s0x%02X", ke ? ", " : "", d);
+      if (ke >= sizeof(encontrados)) ke = sizeof(encontrados) - 1;
+      if (d == OLED_DIRECCION || (!dirOled && (d == 0x3C || d == 0x3D))) dirOled = d;
+    }
+  }
+  registrarLog("[OLED] Dispositivos I2C en SDA=IO%d, SCL=IO%d: %s", PIN_OLED_SDA, PIN_OLED_SCL,
+               ke ? encontrados : "NINGUNO (revisa cables, VCC=3V3 y GND)");
+  oledOk = dirOled && oled.begin(SSD1306_SWITCHCAPVCC, dirOled, true, false);
   if (oledOk) {
     oled.clearDisplay();
     oled.setTextColor(SSD1306_WHITE);
@@ -1904,10 +1919,12 @@ void setup() {
     textoCentrado("AI", 28, 2);
     textoCentrado("Iniciando...", 52, 1);
     oled.display();
-    registrarLog("[OLED] Pantalla lista (SDA=IO%d, SCL=IO%d, direccion 0x%02X)", PIN_OLED_SDA, PIN_OLED_SCL, OLED_DIRECCION);
+    registrarLog("[OLED] Pantalla lista (SDA=IO%d, SCL=IO%d, direccion 0x%02X)", PIN_OLED_SDA, PIN_OLED_SCL, dirOled);
+  } else if (ke) {
+    registrarLog("[OLED] Hay algo en I2C pero no en 0x3C ni 0x3D: puede que SDA y SCL esten al reves o que no sea una OLED SSD1306");
   } else {
-    registrarLog("[OLED] No se encontro la pantalla en 0x%02X: revisa SDA=IO%d, SCL=IO%d, VCC=3V3 y GND (o prueba 0x3D)",
-                 OLED_DIRECCION, PIN_OLED_SDA, PIN_OLED_SCL);
+    registrarLog("[OLED] No responde ninguna pantalla: revisa VCC->3V3, GND->GND, SDA->IO15, SCL->IO14 "
+                 "y que los pines de tu OLED esten en el orden que dice su serigrafia (algunas son VCC-GND, otras GND-VCC)");
   }
 
   // 2) Pulsador
