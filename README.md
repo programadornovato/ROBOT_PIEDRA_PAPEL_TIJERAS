@@ -8,6 +8,10 @@ Autor: Programador Novato
 
 _Diagrama de conexiones. Versión para imprimir: [conexiones.html](conexiones.html) (tamaño carta horizontal)._
 
+![Montaje en protoboard: ESP32-CAM sobre el canal central, OLED, pulsador y fuente](conexiones_protoboard.png)
+
+_Montaje en protoboard. Versión para imprimir: [conexiones_protoboard.html](conexiones_protoboard.html)._
+
 Presionas el **pulsador** y la **pantalla OLED** cuenta **3, 2, 1**. Al llegar a 0, RetoBot muestra su jugada (piedra, papel o tijera, elegida al azar) y la ESP32-CAM toma una **foto de tu mano**. La foto va a la **IA de visión de DeepSeek** (u OpenRouter), que dice qué pusiste. La pantalla muestra quién ganó y lleva el **marcador**: tus victorias, las de RetoBot y los empates.
 
 La ESP32-CAM también crea su propia red Wi-Fi, **RetoBotAI**, y sirve una aplicación web en **http://192.168.4.1/**. Ahí ves el marcador, la foto de cada jugada y el video en vivo, conectas la placa al Wi-Fi de casa y configuras la IA.
