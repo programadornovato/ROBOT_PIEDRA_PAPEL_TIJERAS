@@ -10,112 +10,161 @@
 </style>
 </head>
 <body>
-<svg viewBox="0 0 1200 860" role="img" aria-label="Conexiones: fuente de 5 V al pin 5V de la ESP32-CAM; pantalla OLED SSD1306 con VCC a 3V3, GND a GND, SCL a IO14 y SDA a IO15; pulsador entre IO13 y GND" font-family="Segoe UI, Arial, sans-serif">
+<svg viewBox="0 0 1200 860" role="img" aria-label="Conexiones sobre el pinout de la ESP32-CAM: fuente de 5 V al pin 5V y GND; pulsador entre IO13 y GND; pantalla OLED SSD1306 con SDA a IO15, SCL a IO14, VCC a 3V3 y GND a GND" font-family="Segoe UI, Arial, sans-serif">
   <rect width="1200" height="860" fill="#fbfbf8"/>
 
   <!-- Titulo -->
   <text x="40" y="44" font-size="26" font-weight="700" fill="#111">RETOBOT <tspan fill="#d4a400">AI</tspan> · Conexión de la pantalla OLED y el pulsador</text>
-  <text x="40" y="70" font-size="14" fill="#555">Piedra, papel o tijera con ESP32-CAM · OLED SSD1306 I2C en IO15/IO14 · pulsador en IO13 · fuente de 5 V 2 A con tierra común</text>
+  <text x="40" y="70" font-size="14" fill="#555">ESP32-CAM vista de frente (cámara arriba) · OLED SSD1306 I2C en IO15/IO14 · pulsador en IO13 · fuente de 5 V 2 A</text>
 
-  <!-- ===== RIELES ===== -->
-  <line x1="40" y1="120" x2="1160" y2="120" stroke="#d62828" stroke-width="5"/>
-  <text x="1160" y="110" font-size="15" font-weight="700" fill="#d62828" text-anchor="end">+5 V</text>
-  <line x1="40" y1="720" x2="1160" y2="720" stroke="#222" stroke-width="5"/>
-  <text x="1160" y="745" font-size="15" font-weight="700" fill="#222" text-anchor="end">GND (tierra común)</text>
+  <!-- ===================== ESP32-CAM (vista de frente) ===================== -->
+  <rect x="480" y="120" width="240" height="540" rx="14" fill="#151515" stroke="#000" stroke-width="2"/>
+  <!-- ranura microSD y camara -->
+  <rect x="540" y="122" width="120" height="95" rx="4" fill="#bdbdbd" stroke="#8a8a8a"/>
+  <rect x="560" y="150" width="80" height="80" rx="6" fill="#222" stroke="#555" stroke-width="2"/>
+  <circle cx="600" cy="190" r="26" fill="#333" stroke="#666" stroke-width="3"/>
+  <circle cx="600" cy="190" r="12" fill="#0d2a4a"/>
+  <circle cx="595" cy="185" r="3" fill="#8fb8e8"/>
+  <!-- cinta de la camara y conector -->
+  <rect x="588" y="230" width="24" height="292" fill="#d98a1c"/>
+  <rect x="552" y="520" width="96" height="40" rx="3" fill="#e8e8e8" stroke="#999"/>
+  <rect x="560" y="530" width="80" height="20" fill="#cfcfcf"/>
+  <!-- LED flash -->
+  <rect x="618" y="566" width="24" height="24" rx="3" fill="#fff"/>
+  <circle cx="630" cy="578" r="8" fill="#ffd21f"/>
+  <text x="648" y="582" font-size="9" fill="#999">flash</text>
+  <text x="600" y="632" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">ESP32-CAM</text>
+  <text x="600" y="650" font-size="11" fill="#aaa" text-anchor="middle">AI Thinker</text>
 
-  <!-- Fuente -->
-  <rect x="40" y="135" width="150" height="70" rx="8" fill="#fff" stroke="#333" stroke-width="2"/>
-  <text x="115" y="164" font-size="15" font-weight="700" text-anchor="middle">FUENTE</text>
-  <text x="115" y="186" font-size="13" text-anchor="middle" fill="#444">5 V · 2 A</text>
-  <line x1="70" y1="135" x2="70" y2="120" stroke="#d62828" stroke-width="4"/>
-  <text x="78" y="150" font-size="12" fill="#d62828" font-weight="700">+</text>
-  <polyline points="160,205 160,225 30,225 30,720 40,720" fill="none" stroke="#222" stroke-width="4"/>
-  <text x="166" y="220" font-size="12" font-weight="700">−</text>
-
-  <!-- ===== ESP32-CAM ===== -->
-  <rect x="90" y="245" width="210" height="340" rx="12" fill="#1c1c1c"/>
-  <circle cx="160" cy="330" r="34" fill="#333" stroke="#777" stroke-width="3"/>
-  <circle cx="160" cy="330" r="14" fill="#0d2a4a"/>
-  <text x="185" y="420" font-size="18" font-weight="700" fill="#a78bfa" text-anchor="middle">ESP32-CAM</text>
-  <text x="185" y="442" font-size="12" fill="#bbb" text-anchor="middle">AI Thinker</text>
-  <g font-size="13" font-weight="700" fill="#fff" text-anchor="end">
-    <rect x="292" y="270" width="16" height="16" fill="#c9a227"/><text x="284" y="283">5V</text>
-    <rect x="292" y="320" width="16" height="16" fill="#c9a227"/><text x="284" y="333">3V3</text>
-    <rect x="292" y="380" width="16" height="16" fill="#c9a227"/><text x="284" y="393">IO14</text>
-    <rect x="292" y="430" width="16" height="16" fill="#c9a227"/><text x="284" y="443">IO15</text>
-    <rect x="292" y="490" width="16" height="16" fill="#c9a227"/><text x="284" y="503">IO13</text>
-    <rect x="292" y="550" width="16" height="16" fill="#c9a227"/><text x="284" y="563">GND</text>
+  <!-- Pines: agujeros y serigrafia -->
+  <g fill="#c9a227" stroke="#7a6212" stroke-width="2">
+    <circle cx="500" cy="300" r="7"/><circle cx="500" cy="342" r="7"/><circle cx="500" cy="384" r="7"/><circle cx="500" cy="426" r="7"/>
+    <circle cx="500" cy="468" r="7"/><circle cx="500" cy="510" r="7"/><circle cx="500" cy="552" r="7"/><circle cx="500" cy="594" r="7"/>
+    <circle cx="700" cy="300" r="7"/><circle cx="700" cy="342" r="7"/><circle cx="700" cy="384" r="7"/><circle cx="700" cy="426" r="7"/>
+    <circle cx="700" cy="468" r="7"/><circle cx="700" cy="510" r="7"/><circle cx="700" cy="552" r="7"/><circle cx="700" cy="594" r="7"/>
+  </g>
+  <g font-size="10" fill="#ddd" font-weight="600">
+    <text x="513" y="304">5V</text><text x="513" y="346">GND</text><text x="513" y="388">IO12</text><text x="513" y="430">IO13</text>
+    <text x="513" y="472">IO15</text><text x="513" y="514">IO14</text><text x="513" y="556">IO2</text><text x="513" y="598">IO4</text>
+  </g>
+  <g font-size="10" fill="#ddd" font-weight="600" text-anchor="end">
+    <text x="687" y="304">3V3</text><text x="687" y="346">IO16</text><text x="687" y="388">IO0</text><text x="687" y="430">GND</text>
+    <text x="687" y="472">VCC</text><text x="687" y="514">U0R</text><text x="687" y="556">U0T</text><text x="687" y="598">GND</text>
   </g>
 
-  <!-- ===== PANTALLA OLED ===== -->
-  <rect x="640" y="230" width="260" height="240" rx="10" fill="#1d4fa8"/>
-  <rect x="712" y="262" width="168" height="176" rx="4" fill="#05070c" stroke="#7aa2e8" stroke-width="2"/>
-  <text x="796" y="292" font-size="13" font-family="Consolas, monospace" fill="#8fd3ff" text-anchor="middle">RETOBOT AI</text>
-  <line x1="722" y1="300" x2="870" y2="300" stroke="#8fd3ff" stroke-width="1"/>
-  <text x="730" y="320" font-size="11" font-family="Consolas, monospace" fill="#8fd3ff">TU</text>
-  <text x="862" y="320" font-size="11" font-family="Consolas, monospace" fill="#8fd3ff" text-anchor="end">BOT</text>
-  <text x="796" y="370" font-size="40" font-weight="700" font-family="Consolas, monospace" fill="#8fd3ff" text-anchor="middle">3-2</text>
-  <text x="796" y="420" font-size="12" font-family="Consolas, monospace" fill="#8fd3ff" text-anchor="middle">Pulsa el boton!</text>
-  <text x="770" y="492" font-size="15" font-weight="700" text-anchor="middle">PANTALLA OLED SSD1306</text>
-  <text x="770" y="510" font-size="12" fill="#555" text-anchor="middle">0.96" · I2C · 128×64 · dirección 0x3C</text>
-  <g font-size="13" font-weight="700" fill="#fff">
-    <rect x="632" y="260" width="16" height="16" fill="#c9a227"/><text x="656" y="273">GND</text>
-    <rect x="632" y="320" width="16" height="16" fill="#c9a227"/><text x="656" y="333">VCC</text>
-    <rect x="632" y="380" width="16" height="16" fill="#c9a227"/><text x="656" y="393">SCL</text>
-    <rect x="632" y="430" width="16" height="16" fill="#c9a227"/><text x="656" y="443">SDA</text>
+  <!-- Lineas punteadas pin -> etiqueta -->
+  <g stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="3 3">
+    <line x1="474" y1="300" x2="493" y2="300"/><line x1="474" y1="342" x2="493" y2="342"/><line x1="474" y1="384" x2="493" y2="384"/><line x1="474" y1="426" x2="493" y2="426"/>
+    <line x1="474" y1="468" x2="493" y2="468"/><line x1="474" y1="510" x2="493" y2="510"/><line x1="474" y1="552" x2="493" y2="552"/><line x1="474" y1="594" x2="493" y2="594"/>
+    <line x1="707" y1="300" x2="726" y2="300"/><line x1="707" y1="342" x2="726" y2="342"/><line x1="707" y1="384" x2="726" y2="384"/><line x1="707" y1="426" x2="726" y2="426"/>
+    <line x1="707" y1="468" x2="726" y2="468"/><line x1="707" y1="510" x2="726" y2="510"/><line x1="707" y1="552" x2="726" y2="552"/><line x1="707" y1="594" x2="726" y2="594"/>
   </g>
 
-  <!-- ===== PULSADOR ===== -->
-  <rect x="560" y="566" width="70" height="70" rx="6" fill="#2b2b2b"/>
-  <circle cx="595" cy="601" r="22" fill="#e63946" stroke="#9b1d27" stroke-width="3"/>
-  <line x1="560" y1="578" x2="540" y2="578" stroke="#999" stroke-width="5"/>
-  <line x1="630" y1="578" x2="650" y2="578" stroke="#999" stroke-width="5"/>
-  <text x="595" y="660" font-size="15" font-weight="700" text-anchor="middle">PULSADOR</text>
+  <!-- Etiquetas de pines (en color = se usa; en gris = libre) -->
+  <g font-size="12.5" font-weight="700" text-anchor="middle">
+    <!-- izquierda -->
+    <rect x="394" y="287" width="80" height="26" rx="4" fill="#c1121f"/><text x="434" y="305" fill="#fff">5V</text>
+    <rect x="394" y="329" width="80" height="26" rx="4" fill="#111"/><text x="434" y="347" fill="#fff">GND</text>
+    <rect x="394" y="371" width="80" height="26" rx="4" fill="#e9e9e9"/><text x="434" y="389" fill="#9a9a9a">GPIO 12</text>
+    <rect x="394" y="413" width="80" height="26" rx="4" fill="#4c9be8"/><text x="434" y="431" fill="#fff">GPIO 13</text>
+    <rect x="394" y="455" width="80" height="26" rx="4" fill="#4c9be8"/><text x="434" y="473" fill="#fff">GPIO 15</text>
+    <rect x="394" y="497" width="80" height="26" rx="4" fill="#4c9be8"/><text x="434" y="515" fill="#fff">GPIO 14</text>
+    <rect x="394" y="539" width="80" height="26" rx="4" fill="#e9e9e9"/><text x="434" y="557" fill="#9a9a9a">GPIO 2</text>
+    <rect x="394" y="581" width="80" height="26" rx="4" fill="#e9e9e9"/><text x="434" y="599" fill="#9a9a9a">GPIO 4</text>
+    <!-- derecha -->
+    <rect x="726" y="287" width="80" height="26" rx="4" fill="#c1121f"/><text x="766" y="305" fill="#fff">3.3V</text>
+    <rect x="726" y="329" width="80" height="26" rx="4" fill="#e9e9e9"/><text x="766" y="347" fill="#9a9a9a">GPIO 16</text>
+    <rect x="726" y="371" width="80" height="26" rx="4" fill="#e9e9e9"/><text x="766" y="389" fill="#9a9a9a">GPIO 0</text>
+    <rect x="726" y="413" width="80" height="26" rx="4" fill="#111"/><text x="766" y="431" fill="#fff">GND</text>
+    <rect x="726" y="455" width="80" height="26" rx="4" fill="#e9e9e9"/><text x="766" y="473" fill="#9a9a9a">VCC (sal.)</text>
+    <rect x="726" y="497" width="80" height="26" rx="4" fill="#e9e9e9"/><text x="766" y="515" fill="#9a9a9a">GPIO 3 RX</text>
+    <rect x="726" y="539" width="80" height="26" rx="4" fill="#e9e9e9"/><text x="766" y="557" fill="#9a9a9a">GPIO 1 TX</text>
+    <rect x="726" y="581" width="80" height="26" rx="4" fill="#e9e9e9"/><text x="766" y="599" fill="#9a9a9a">GND</text>
+  </g>
 
-  <!-- ===== CABLES ===== -->
-  <!-- +5V a la ESP32-CAM -->
-  <polyline points="308,278 340,278 340,120" fill="none" stroke="#d62828" stroke-width="4"/>
-  <circle cx="340" cy="120" r="6" fill="#d62828"/><circle cx="70" cy="120" r="6" fill="#d62828"/>
+  <!-- ===================== FUENTE ===================== -->
+  <rect x="60" y="140" width="170" height="80" rx="8" fill="#fff" stroke="#333" stroke-width="2"/>
+  <text x="145" y="172" font-size="15" font-weight="700" text-anchor="middle">FUENTE</text>
+  <text x="145" y="194" font-size="13" text-anchor="middle" fill="#444">5 V · 2 A</text>
+  <text x="218" y="160" font-size="14" font-weight="700" fill="#c1121f">+</text>
+  <text x="208" y="214" font-size="16" font-weight="700" fill="#111">−</text>
 
-  <!-- 3V3 -> VCC de la OLED -->
-  <line x1="308" y1="328" x2="632" y2="328" stroke="#f08c00" stroke-width="4"/>
-  <!-- IO14 -> SCL -->
-  <line x1="308" y1="388" x2="632" y2="388" stroke="#1971c2" stroke-width="4"/>
-  <!-- IO15 -> SDA -->
-  <line x1="308" y1="438" x2="632" y2="438" stroke="#2f9e44" stroke-width="4"/>
-  <!-- GND de la OLED -->
-  <polyline points="632,268 600,268 600,200 1140,200 1140,720" fill="none" stroke="#222" stroke-width="4"/>
-  <circle cx="1140" cy="720" r="6" fill="#222"/>
+  <!-- ===================== PULSADOR ===================== -->
+  <line x1="330" y1="438" x2="330" y2="458" stroke="#999" stroke-width="5"/>
+  <line x1="330" y1="502" x2="330" y2="522" stroke="#999" stroke-width="5"/>
+  <rect x="305" y="455" width="50" height="50" rx="6" fill="#2b2b2b"/>
+  <circle cx="330" cy="480" r="16" fill="#e63946" stroke="#9b1d27" stroke-width="3"/>
+  <text x="292" y="478" font-size="15" font-weight="700" text-anchor="end">PULSADOR</text>
+  <text x="292" y="496" font-size="11" fill="#666" text-anchor="end">sin resistencia</text>
 
-  <!-- IO13 -> pulsador -> GND -->
-  <polyline points="308,498 500,498 500,578 540,578" fill="none" stroke="#e0a400" stroke-width="4"/>
-  <polyline points="650,578 690,578 690,720" fill="none" stroke="#222" stroke-width="4"/>
-  <circle cx="690" cy="720" r="6" fill="#222"/>
+  <!-- ===================== PANTALLA OLED ===================== -->
+  <rect x="900" y="290" width="230" height="200" rx="10" fill="#1d4fa8"/>
+  <rect x="975" y="305" width="140" height="170" rx="4" fill="#05070c" stroke="#7aa2e8" stroke-width="2"/>
+  <text x="1045" y="333" font-size="12" font-family="Consolas, monospace" fill="#8fd3ff" text-anchor="middle">RETOBOT AI - A 5</text>
+  <line x1="983" y1="341" x2="1107" y2="341" stroke="#8fd3ff" stroke-width="1"/>
+  <text x="988" y="360" font-size="10" font-family="Consolas, monospace" fill="#8fd3ff">TU</text>
+  <text x="1102" y="360" font-size="10" font-family="Consolas, monospace" fill="#8fd3ff" text-anchor="end">BOT</text>
+  <text x="1045" y="410" font-size="36" font-weight="700" font-family="Consolas, monospace" fill="#8fd3ff" text-anchor="middle">3-2</text>
+  <text x="1045" y="455" font-size="11" font-family="Consolas, monospace" fill="#8fd3ff" text-anchor="middle">Pulsa el boton!</text>
+  <g fill="#c9a227" stroke="#7a6212" stroke-width="2">
+    <circle cx="900" cy="330" r="7"/><circle cx="900" cy="370" r="7"/><circle cx="900" cy="410" r="7"/><circle cx="900" cy="450" r="7"/>
+  </g>
+  <g font-size="12.5" font-weight="700" fill="#fff">
+    <text x="914" y="335">GND</text><text x="914" y="375">VCC</text><text x="914" y="415">SCL</text><text x="914" y="455">SDA</text>
+  </g>
+  <text x="1015" y="512" font-size="15" font-weight="700" text-anchor="middle">PANTALLA OLED SSD1306</text>
+  <text x="1015" y="530" font-size="12" fill="#555" text-anchor="middle">0.96" · I2C · 128×64 · dirección 0x3C</text>
 
-  <!-- GND de la ESP32-CAM -->
-  <polyline points="308,558 340,558 340,720" fill="none" stroke="#222" stroke-width="4"/>
-  <circle cx="340" cy="720" r="6" fill="#222"/>
+  <!-- ===================== CABLES ===================== -->
+  <g fill="none" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Fuente + -> 5V -->
+    <polyline points="230,165 300,165 300,300 394,300" stroke="#d62828"/>
+    <!-- Fuente - -> GND (y GND del pulsador) -->
+    <polyline points="200,220 200,580 330,580 330,522" stroke="#222"/>
+    <polyline points="200,342 394,342" stroke="#222"/>
+    <!-- IO13 -> pulsador -->
+    <polyline points="394,426 330,426 330,438" stroke="#e0a400"/>
+    <!-- IO15 -> SDA (por debajo de la placa) -->
+    <polyline points="394,468 370,468 370,720 875,720 875,450 893,450" stroke="#2f9e44"/>
+    <!-- IO14 -> SCL (por debajo de la placa) -->
+    <polyline points="394,510 385,510 385,700 860,700 860,410 893,410" stroke="#1971c2"/>
+    <!-- 3V3 -> VCC -->
+    <polyline points="806,300 850,300 850,370 893,370" stroke="#f08c00"/>
+    <!-- GND -> GND de la OLED (con salto sobre el cable de 3V3) -->
+    <path d="M806,426 H830 V330 H843 A7,7 0 0 1 857,330 H893" stroke="#222"/>
+  </g>
+  <circle cx="200" cy="342" r="6" fill="#222"/>
 
   <!-- Etiquetas de cables -->
   <g font-size="12" font-weight="600">
-    <text x="400" y="320" fill="#c06a00">3V3 → VCC</text>
-    <text x="400" y="380" fill="#1971c2">IO14 → SCL</text>
-    <text x="400" y="430" fill="#2f9e44">IO15 → SDA</text>
-    <text x="350" y="490" fill="#a07500">IO13 → pulsador</text>
-    <text x="700" y="660" fill="#222">pulsador → GND</text>
-    <text x="880" y="192" fill="#222">GND de la OLED → GND</text>
+    <text x="306" y="232" fill="#d62828">+5 V → 5V</text>
+    <text x="214" y="335" fill="#222">GND</text>
+    <text x="214" y="573" fill="#222">pulsador → GND</text>
+    <text x="337" y="419" fill="#a07500">IO13</text>
+    <text x="600" y="692" fill="#1971c2" text-anchor="middle">IO14 → SCL</text>
+    <text x="600" y="738" fill="#2f9e44" text-anchor="middle">IO15 → SDA</text>
+    <text x="812" y="291" fill="#c06a00">3V3 → VCC</text>
+    <text x="812" y="447" fill="#222">GND</text>
   </g>
 
   <!-- Notas -->
-  <rect x="805" y="540" width="320" height="150" rx="8" fill="#fff" stroke="#ccc"/>
-  <g font-size="12.5" fill="#222">
-    <text x="817" y="563" font-weight="700">Importante</text>
-    <text x="817" y="583">• La OLED va a 3V3, no a 5 V.</text>
-    <text x="817" y="601">• Pulsador sin resistencia: usa la pull-up interna.</text>
-    <text x="817" y="619">• Quita la resistencia de 10 kΩ de IO13 si la tenías.</text>
-    <text x="817" y="637">• No uses la ranura microSD (comparte IO13-15).</text>
-    <text x="817" y="655">• Si la OLED no aparece, prueba la dirección 0x3D.</text>
-    <text x="817" y="673">• Todas las tierras (GND) unidas a la fuente.</text>
+  <rect x="905" y="560" width="265" height="140" rx="8" fill="#fff" stroke="#ccc"/>
+  <g font-size="12" fill="#222">
+    <text x="917" y="582" font-weight="700">Importante</text>
+    <text x="917" y="601">• La OLED va a 3V3, no a 5 V.</text>
+    <text x="917" y="619">• Pulsador sin resistencia (pull-up interna).</text>
+    <text x="917" y="637">• Quita la resistencia de 10 kΩ de IO13.</text>
+    <text x="917" y="655">• No uses la microSD (comparte IO13-15).</text>
+    <text x="917" y="673">• Si la OLED no aparece, prueba 0x3D.</text>
+    <text x="917" y="691">• Los pines GND están unidos en la placa.</text>
+  </g>
+
+  <!-- Leyenda -->
+  <g font-size="12" fill="#444">
+    <rect x="40" y="768" width="16" height="16" rx="3" fill="#4c9be8"/><text x="62" y="781">Pin que se usa</text>
+    <rect x="170" y="768" width="16" height="16" rx="3" fill="#e9e9e9" stroke="#ccc"/><text x="192" y="781">Pin libre (no conectar)</text>
+    <rect x="345" y="768" width="16" height="16" rx="3" fill="#c1121f"/><text x="367" y="781">Alimentación</text>
+    <rect x="465" y="768" width="16" height="16" rx="3" fill="#111"/><text x="487" y="781">Tierra (GND)</text>
   </g>
 
   <text x="40" y="840" font-size="12" fill="#888">Autor: Programador Novato · RetoBot AI · Tú contra la inteligencia artificial.</text>
