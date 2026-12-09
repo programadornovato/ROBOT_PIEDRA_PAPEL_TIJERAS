@@ -1,0 +1,6 @@
+build/
+.theia/
+*.bin
+!ESP32CAM_PIEDRA_PAPEL_TIJERAS_completo.bin
+*.elf
+*.map
